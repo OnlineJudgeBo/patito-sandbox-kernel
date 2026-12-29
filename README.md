@@ -1,9 +1,11 @@
 # patito-sandbox-kernel
 
+English · [Español](README.es.md)
+
 The judge of Patito Online Judge. It takes pending submissions from the judge database, compiles
 and runs them inside [isolate](https://github.com/ioi/isolate), and writes the verdict back.
 
-It is a drop-in replacement for `onlinejudge-kernel`: it reads the same `data/<problem_id>/`
+It replaces the previous judge, [`onlinejudge-kernel`](https://github.com/OnlineJudgeBo/onlinejudge-kernel) (archived): it reads the same `data/<problem_id>/`
 folders and the same tables, so the web, the admin API and the IDE need no change.
 
 ## How it works
@@ -24,7 +26,7 @@ Verdicts use the codes the rest of the platform already knows: 4 accepted, 5 pre
 | `solution.language` | Language | Toolchain in the image |
 | --- | --- | --- |
 | 0 | C | gcc |
-| 1, 16 | C++ (16 adds `-std=c++11`) | g++ |
+| 1, 16 | C++ (16 adds `-std=c++17`) | g++ |
 | 3 | Java | OpenJDK 17 |
 | 9 | C# | .NET 8 (`csc` called directly) |
 | 22 | Kotlin | Kotlin 2.1 on OpenJDK 17 |
@@ -199,4 +201,4 @@ has `data/<problem_id>/scoring.json` or its contest is ranked by points (`contes
 
 ## Not supported yet
 
-- The other languages of the previous judge (Pascal, C#, PHP, ...).
+- The other languages of the previous judge (Pascal, PHP, ...).
